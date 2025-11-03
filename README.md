@@ -43,7 +43,7 @@
 
 <div align="center">
 
-🚀 [TradingAgents](#tradingagents-framework) | ⚡ [Installation & CLI](#installation-and-cli) | 🎬 [Demo](https://www.youtube.com/watch?v=90gr5lwjIho) | 📦 [Package Usage](#tradingagents-package) | 🤝 [Contributing](#contributing) | 📄 [Citation](#citation)
+🚀 [TradingAgents](#tradingagents-framework) | ⚡ [Installation & CLI](#installation-and-cli) | ₿ [BTC Agent](#btc-quant-agent) | 🎬 [Demo](https://www.youtube.com/watch?v=90gr5lwjIho) | 📦 [Package Usage](#tradingagents-package) | 🤝 [Contributing](#contributing) | 📄 [Citation](#citation)
 
 </div>
 
@@ -203,6 +203,41 @@ print(decision)
 > The default configuration uses yfinance for stock price and technical data, and Alpha Vantage for fundamental and news data. For production use or if you encounter rate limits, consider upgrading to [Alpha Vantage Premium](https://www.alphavantage.co/premium/) for more stable and reliable data access. For offline experimentation, there's a local data vendor option that uses our **Tauric TradingDB**, a curated dataset for backtesting, though this is still in development. We're currently refining this dataset and plan to release it soon alongside our upcoming projects. Stay tuned!
 
 You can view the full list of configurations in `tradingagents/default_config.py`.
+
+## BTC Quant Agent
+
+We now ship a complete, agent-based quantitative workflow for Bitcoin (`BTC-USD`) that builds on top of the TradingAgents stack and reuses all of the specialised analyst, researcher, trader, and risk management roles.
+
+### Features
+- Opinionated BTC configuration with market, news, and sentiment analysts (fundamentals disabled by default)
+- Daily decision pipeline that stores structured JSON artefacts under `results/btc`
+- Sequential backtesting utilities with equity-curve exports and strategy metrics (CAGR, Sharpe, drawdown, win-rate)
+- CLI wrapper for single-run decisions and automated backtests
+
+### Quick Start
+```bash
+# 1) Install dependencies and export your LLM API key
+pip install -r requirements.txt
+export OPENAI_API_KEY=sk-...
+
+# 2) Run the agent for a single trading date
+python -m btc_strategy.cli run --date 2025-01-15
+# or equivalently
+python btc_trading.py run --date 2025-01-15
+
+# 3) Launch a backtest (decisions are cached automatically)
+python -m btc_strategy.cli backtest --start 2024-01-01 --end 2024-03-31 --capital 20000
+
+# Inspect results under results/btc/
+ls results/btc
+```
+
+### Configuration
+- `btc_strategy/config.py` exposes `get_btc_config()` so you can customise vendor choices, LLMs, or output directories.
+- Pass a JSON file with overrides via `--config configs/my_btc_overrides.json` in the CLI to tweak any TradingAgents setting (e.g. debate rounds, model names, vendor fallbacks).
+- Backtests apply the agent decision made on day *t* to the next day's returns, include configurable slippage (`--slippage-bps`), and emit CSV + JSON summaries under `results/btc/backtests/`.
+
+> **Tip:** When experimenting offline you can re-use cached daily decisions with `--no-cache` disabled (default). Use `--no-cache` to force the agent to regenerate narratives and decisions.
 
 ## Contributing
 
