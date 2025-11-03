@@ -1,0 +1,28 @@
+"""
+BTC????????
+"""
+import os
+
+# ????
+BTC_CONFIG = {
+    # LLM??
+    "llm_provider": os.getenv("LLM_PROVIDER", "openai"),  # openai ? anthropic
+    "model": os.getenv("LLM_MODEL", "gpt-4o-mini"),
+    
+    # ????
+    "default_symbol": "BTC-USD",
+    "default_lookback_days": 30,
+    
+    # ??????
+    "data_cache_dir": "btc_trading/data_cache",
+    "results_dir": "btc_trading/results",
+    
+    # ??????
+    "max_position_size": 0.1,  # ?????????10%?
+    "default_stop_loss_pct": 0.02,  # ????????2%?
+    "default_take_profit_pct": 0.05,  # ????????5%?
+    
+    # ????
+    "debug": False,
+    "use_memory": False,
+}
