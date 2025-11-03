@@ -204,6 +204,20 @@ print(decision)
 
 You can view the full list of configurations in `tradingagents/default_config.py`.
 
+### BTC Quant Quickstart
+
+Looking to run the multi-agent workflow on Bitcoin? Check out `btc_trading.py`,
+which wires the framework to `BTC-USD` with crypto-friendly defaults. A concise
+setup guide is available at `docs/btc_agent_quickstart.md`:
+
+```bash
+python btc_trading.py --date 2024-09-01
+```
+
+Use the CLI flags to specify ranges, analysts, or custom result directories.
+The script writes daily summaries into `results/<ticker>/<date>/` and keeps the
+full agent debate log under `eval_results/` for deeper inspection.
+
 ## Contributing
 
 We welcome contributions from the community! Whether it's fixing a bug, improving documentation, or suggesting a new feature, your input helps make this project better. If you are interested in this line of research, please consider joining our open-source financial AI research community [Tauric Research](https://tauric.ai/).
